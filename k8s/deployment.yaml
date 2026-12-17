@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ecommerce-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ecommerce-app
+  template:
+    metadata:
+      labels:
+        app: ecommerce-app
+    spec:
+      containers:
+        - name: ecommerce-app
+          image: us-central1-docker.pkg.dev/project-a9847aaf-893c-49eb-a84/ecommerce-repo/ecommerce-app:1.0
+          ports:
+            - containerPort: 80
